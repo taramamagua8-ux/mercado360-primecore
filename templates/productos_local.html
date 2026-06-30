@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Productos de {{ local.nombre_local }}{% endblock %}
+
+{% block content %}
+<div style="padding: 20px; font-family: sans-serif;">
+
+    <div style="background-color: #0e1bcc; color: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <a href="/mercado" style="color: white; text-decoration: none; font-weight: bold; display: inline-block; margin-bottom: 10px;">
+            ← Volver al Mercado
+        </a>
+        <h1 style="margin: 0 0 5px 0; font-size: 2.2rem;">{{ local.nombre_local }}</h1>
+        <p style="margin: 0; font-style: italic; opacity: 0.9;">Giro comercial: {{ local.descripcion }}</p>
+        
+        {% if session.get('comerciante_id') == local.comerciante_id %}
+        <div style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 15px;">
+            <p style="margin: 0 0 5px 0; font-size: 0.9rem;">Panel de Administrador: Añadir fotos a la galería</p>
+            
+            <form action="{{ url_for('subir_imagen_local', local_id=local.local_id) }}" method="POST" enctype="multipart/form-data" style="display: flex; gap: 10px;">
+                <input type="file" name="imagen_negocio" accept="image/*" required style="font-size: 0.8rem;">
+                <button type="submit" style="background: white; color: #00aaff; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">Subir</button>
+            </form>
+            {% if imagenes_galeria %}
+        <div style="display: flex; gap: 15px; margin-top: 20px; overflow-x: auto; padding-bottom: 10px;">
+            {% for img in imagenes_galeria %}
+            <div style="position: relative; width: 180px; height: 120px; flex-shrink: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border: 2px solid rgba(255,255,255,0.3);">
+                <img src="{{ url_for('static', filename='uploads/' + img.ruta_imagen) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                
+                {% if session.get('comerciante_id') == local.comerciante_id %}
+                <form action="{{ url_for('eliminar_imagen_galeria', id_imagen=img.id_imagen) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar esta imagen de tu galería?');" style="position: absolute; top: 5px; right: 5px; margin: 0;">
+                    <button type="submit" style="background: rgba(255, 0, 25, 0.9); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.3);" title="Eliminar foto">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+{% if session.get('rol') == 'comerciante' %}
+<div style="text-align: center; margin-bottom: 30px;">
+    <a href="{{ url_for('agregar_producto') }}" class="btn-modulo amarillo" style="text-decoration: none; display: inline-block;">
+        <i class="fa-solid fa-plus"></i> Añadir Otro Producto al Catálogo
+    </a>
+</div>
+{% endif %}
+
+    <h2 style="color: #333; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+        Catálogo de Productos
+    </h2>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% if productos %}
+            {% for producto in productos %}
+                <div class="tarjeta-producto" style="background: white; width: 240px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ddd; transition: transform 0.2s;">
+                
+                <div style="width: 100%; height: 160px; background-color: #fafafa; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #eee;">
+                    {% if producto.imagen_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + producto.imagen_path) }}" alt="{{ producto.nombre_producto }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        <span style="font-size: 2.5rem;">📦</span>
+                    {% endif %}
+                </div>
+                
+                <div style="padding: 15px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+                    <span style="background: #E1BEE7; color: #4A148C; font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 20px; align-self: flex-start;">
+                        🏪 {{ producto.nombre_local }}
+                    </span>
+                    <h3 style="margin: 5px 0; color: #333; font-size: 1.1rem; font-weight: 600;">{{ producto.nombre_producto }}</h3>
+                    
+                    {% if session.get('comerciante_id') == local.comerciante_id %}
+                        <form action="{{ url_for('editar_precio', id_producto=producto.producto_id) }}" method="POST" style="display: flex; gap: 5px; align-items: center;">
+                            <input type="number" name="precio" step="0.01" value="{{ producto.precio }}" required style="width: 60px; padding: 3px; border: 1px solid #ccc; border-radius: 4px;">
+                            <span style="font-weight: bold;">MXN</span>
+                            <button type="submit" style="background: #4A148C; border: none; padding: 2px 6px; border-radius: 4px; cursor: pointer;">OK</button>
+                        </form>
+                    {% else %}
+                        <p style="color: #0e1bcc; font-weight: bold; font-size: 1.2rem; margin: 0;">${{ producto.precio }} MXN</p>
+                    {% endif %}
+                </div>
+                
+                <div style="padding: 0 15px 15px 15px;">
+                    <a href="{{url_for('agregar_al_carrito', producto_id=producto.producto_id)}}" class="btn-modulo rosa" style="text-decoration: none; text-align: center; display: block; padding: 8px; font-size: 0.95rem; border-radius: 6px; margin: 0; background-color: #008ee6; color: white; margin-bottom: 8px;">
+                        <i class="fa-solid fa-cart-plus"></i> Al Carrito
+                    </a>
+                    
+                    {% if session.get('comerciante_id') == local.comerciante_id %}
+                    <form action="{{ url_for('eliminar_producto', id_producto=producto.producto_id) }}" method="POST" onsubmit="return confirm('¿Eliminar este producto?');">
+                        <button type="submit" style="width: 100%; background: #0e1bcc; color: white; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+                            <i class="fa-solid fa-trash"></i> Eliminar
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div style="width: 100%; text-align: center; padding: 40px; background: #fff; border-radius: 8px; border: 1px dashed #ccc;">
+                <p style="color: #777; font-style: italic; margin: 0; font-size: 1.1rem;">
+                    Este local aún no tiene productos registrados.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

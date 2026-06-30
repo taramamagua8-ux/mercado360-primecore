@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="cyber-title">
+    LA VERDADERA CALIDAD MEXICANA
+</h1>
+
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+
+<div class="descripcion" id="caja-proposito" style="text-align: center; margin-bottom: 30px;">
+    <div style="color: #000000;">
+	<h1>🏪 LOCALES DEL MERCADO 🏪</h1>
+    </div>
+    <div style="color: #f0f0f0;">
+    <p>✨ Tu negocio merece ser visto. Agrega informacion e imagenes en segundos. ✨</p> 
+    </div>
+
+    {% if session.get('rol') == 'comerciante' %}
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('agregar_local') }}" class="btn-modulo amarillo" style="text-decoration: none; display: inline-block;">
+                <i class="fa-solid fa-plus"></i> Registrar Mi Nuevo Local
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="contenedor-locales" style="display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; padding: 20px;">
+    {% if locales %}
+        {% for local in locales %}
+            <div class="tarjeta-local" style="background: rgba(255, 255, 255, 0.95); width: 300px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); overflow: hidden; display: flex; flex-direction: column; border-top: 5px solid #D81B60; transition: transform 0.3s ease;">
+                
+                <div style="width: 100%; height: 180px; background-color: #f0f0f0; overflow: hidden; position: relative;">
+                    {% if local.carrusel and local.carrusel|length > 0 %}
+                        <div class="carrusel-ocultar-scroll" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: 100%;">
+                            {% for img_ruta in local.carrusel %}
+                                <img src="{{ url_for('static', filename='uploads/' + img_ruta) }}" alt="Imagen de {{ local.nombre_local }}" style="width: 100%; height: 100%; object-fit: cover; flex: 0 0 100%; scroll-snap-align: start;">
+                            {% endfor %}
+                        </div>
+                        
+                        {% if local.carrusel|length > 1 %}
+                        <div style="position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.65); color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; pointer-events: none; backdrop-filter: blur(2px);">
+                            <i class="fa-solid fa-images"></i> 1/{{ local.carrusel|length }} ➔
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+                            <span style="font-size: 3rem;">🏪</span>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div style="padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="margin: 0 0 10px 0; color: #333; font-size: 1.4rem;">{{ local.nombre_local }}</h3>
+                        <p style="color: #666; font-size: 0.95rem; margin: 0 0 15px 0; line-height: 1.4;">{{ local.descripcion or 'Sin descripción disponible.' }}</p>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto;">
+                        
+                        <a href="{{ url_for('ver_productos', id_local=local.local_id) }}" class="btn-modulo azul" style="text-decoration: none; text-align: center; padding: 10px; border-radius: 8px; font-size: 1rem;">
+                            <i class="fa-solid fa-eye"></i> Ver Productos
+                        </a>
+                        
+                        {% if session.get('comerciante_id') == local.comerciante_id %}
+                        <form action="{{ url_for('eliminar_local', id_local=local.local_id) }}" method="POST" onsubmit="return confirm('¡ADVERTENCIA DE SEGURIDAD!\n\n¿Estás seguro de que deseas eliminar todo tu local?\n\nSe borrarán permanentemente tu información, todos tus productos registrados y tu galería de fotos. Esta acción no se puede deshacer.');">
+                            <button type="submit" style="width: 100%; background: #dc3545; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: bold; transition: background 0.3s;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Eliminar Mi Local
+                            </button>
+                        </form>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="contenedor-registro" style="text-align: center; width: 100%; max-width: 600px; color: #fffdfd; background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <p style="font-size: 1.2rem; color: #555;">Aún no hay locales registrados en el mercado. ¡Sé el primero en agregar el tuyo!</p>
+        </div>
+    {% endif %}
+</div>
+<!--Estilos para el título principal-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>
+
+{% endblock %}

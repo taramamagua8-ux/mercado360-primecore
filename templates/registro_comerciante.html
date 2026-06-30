@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="cyber-title">
+    comerciante
+</h1>
+
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+
+<div class="cyber-box">
+    <div class="cyber-content">
+<div class="contenedor-registro">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mensaje {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}      
+
+    <form class="formulario" action="{{ url_for('registro_comerciante') }}" method="POST">
+      <h2 class="titulo-form">Registro de Negocio</h2>
+      <div class="grupo-input">
+        <label>Nombre del Propietario</label>
+        <input type="text" name="nombre_completo" required maxlength="100">
+      </div>
+
+  
+  <div class="grupo-input">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" required maxlength="20">
+  </div>
+
+  <div class="grupo-input">
+    <label>Correo Electrónico</label>
+    <input type="email" name="correo" required maxlength="255">
+  </div>
+
+  <div class="grupo-input">
+    <label>Contraseña</label>
+    <input type="password" name="contrasena" required minlength="6">
+  </div>
+
+  <button type="submit" class="btn-registro">Registrar Negocio 🚀</button>
+
+</form>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>
+
+<!--CREA UNA CAJA DE TEXTO CON UN BORDES ANIMADOS-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+.cyber-box{
+    position: relative;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 3px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.cyber-box::before{
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    animation: rotateBorder 4s linear infinite;
+}
+
+.cyber-content{
+    position: relative;
+    background: #0f172a;
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+    font-family: 'Poppins', sans-serif;
+    z-index: 1;
+}
+
+.cyber-content h2{
+    margin-top: 0;
+    font-size: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0,255,255,.8);
+}
+
+.cyber-content p{
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.cyber-content:hover{
+    box-shadow:
+        0 0 20px rgba(0,255,255,.4),
+        0 0 40px rgba(79,70,229,.3);
+}
+
+@keyframes rotateBorder{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+</style>
+   
+{% endblock %}

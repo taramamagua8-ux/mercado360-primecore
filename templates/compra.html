@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="cyber-title">
+    productos disponibles
+</h1>
+
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+
+{% if session.get('rol') == 'comerciante' %}
+<div style="text-align: center; margin-bottom: 30px;">
+    <a href="{{ url_for('agregar_producto') }}" class="btn-modulo amarillo" style="text-decoration: none; display: inline-block;">
+        <i class="fa-solid fa-plus"></i> Añadir Otro Producto al Catálogo
+    </a>
+</div>
+{% endif %}
+
+<div class="contenedor-productos" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px;">
+    {% if productos %}
+        {% for producto in productos %}
+            <div class="tarjeta-producto" style="background: white; width: 240px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #ddd; transition: transform 0.2s;">
+                
+                <div style="width: 100%; height: 160px; background-color: #fafafa; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #eee;">
+                    {% if producto.imagen_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + producto.imagen_path) }}" alt="{{ producto.nombre_producto }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        <span style="font-size: 2.5rem;">📦</span>
+                    {% endif %}
+                </div>
+                
+                <div style="padding: 15px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+                    <span style="background: #E1BEE7; color: #4A148C; font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 20px; align-self: flex-start;">
+                        🏪 {{ producto.nombre_local }}
+                    </span>
+                    <h3 style="margin: 5px 0; color: #333; font-size: 1.1rem; font-weight: 600;">{{ producto.nombre_producto }}</h3>
+                    <p style="color: rgba(100,150,255,0.4); font-size: 1.3rem; font-weight: bold; margin: 0;">${{ producto.precio }} <span style="font-size: 0.8rem; color: #777; font-weight: normal;">MXN</span></p>
+                </div>
+                
+                <div style="padding: 0 15px 15px 15px;">
+                    <a href="{{url_for('agregar_al_carrito',producto_id=producto.producto_id)}}" class="btn-modulo rosa" style="text-decoration: none; text-align: center; display: block; padding: 8px; font-size: 0.95rem; border-radius: 6px; margin: 0;">
+                        <i class="fa-solid fa-cart-plus"></i> Al Carrito
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="contenedor-registro" style="text-align: center; width: 100%; max-width: 500px; padding: 30px;">
+            <p style="font-size: 1.1rem; color: #ffffff;">No hay productos disponibles para compra en este momento.</p>
+        </div>
+    {% endif %}
+</div>
+<!--Estilos para el título principal-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div id="compra">
+    <div class="container mt-4">
+        <a href="/mercado" class="btn btn-outline-secondary mb-3">⬅ Volver al Mercado</a>
+        
+        <div style="text-align: center; margin: 30px 0; padding: 20px;">
+            <h2 id="nombre-tienda" style="color: #1a1a3e; font-weight: 700; font-size: 2rem; margin: 0;">Cargando Tienda...</h2>
+            <p style="color: #404060; font-size: 1.05rem; margin: 10px 0 0 0;">Explora los productos disponibles y añádelos a tu orden</p>
+        </div>
+
+        <h3 style="color: #1a1a3e; font-weight: 700; margin-bottom: 24px; font-size: 1.4rem;">📦 Productos Disponibles</h3>
+        <div id="contenedor-productos"></div>
+        
+        <div class="text-center mt-5" style="padding: 20px 0;">
+            <a href="/carrito" class="btn btn-warning btn-lg" style="padding: 14px 40px; font-size: 1.1rem;">Ir al Carrito de Compras ➔</a>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}

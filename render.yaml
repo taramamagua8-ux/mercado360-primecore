@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mercado360-primecore
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: MERCADO360_SECRET_KEY
+        generateValue: true

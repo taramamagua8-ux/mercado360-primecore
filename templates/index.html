@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block content %}
+<!--seccion para que aparezcan los iconos que salen constantemente-->
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+<h1 class="cyber-title">
+    ✨Bienvenido a mercado360✨
+</h1>
+
+<!--Estilos para el título principal-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>
+
+<!--CREA UNA CAJA DE TEXTO CON UN BORDES ANIMADOS-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+.cyber-box{
+    position: relative;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 3px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.cyber-box::before{
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    animation: rotateBorder 4s linear infinite;
+}
+
+.cyber-content{
+    position: relative;
+    background: #0f172a;
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+    font-family: 'Poppins', sans-serif;
+    z-index: 1;
+}
+
+.cyber-content h2{
+    margin-top: 0;
+    font-size: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0,255,255,.8);
+}
+
+.cyber-content p{
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.cyber-content:hover{
+    box-shadow:
+        0 0 20px rgba(0,255,255,.4),
+        0 0 40px rgba(79,70,229,.3);
+}
+
+@keyframes rotateBorder{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+</style>
+
+<!--SECCION PARA EL CONTENIDO PRINCIPAL-->
+<div class="cyber-box">
+    <div class="cyber-content">
+        <h2>PROYECTO</h2>
+            <div class="cyber-box">
+                <div class="cyber-content" id="descripcion_principal">
+                    <p >El propósito del
+                        Proyecto Laboral Mercado 360 nace con la finalidad de acercar la tecnología a los comerciantes y consumidores del Mercado Melchor Ocampo de Chimalhuacán, Estado de México. A través de una aplicación digital, se busca facilitar la interacción entre vendedores, proveedores y clientes, permitiendo consultar información relevante como horarios de atención, días de servicio, ubicación de los comercios, promociones y disponibilidad de productos.
+                        Esta propuesta surge del reconocimiento de que los mercados tradicionales continúan siendo una parte importante de la economía local y de la vida cotidiana de muchas familias. Por ello, Mercado 360 pretende convertirse en una herramienta que impulse la visibilidad de los comerciantes, facilite la experiencia de compra de los usuarios y contribuya a la adaptación de estos espacios a las nuevas necesidades tecnológicas.
+                        Más que una aplicación, este proyecto representa una oportunidad para demostrar cómo la programación puede utilizarse para generar soluciones que beneficien a la comunidad, fortaleciendo el comercio local y creando nuevas formas de conexión entre las personas y los negocios de su entorno.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!--SECCION DE BOTONES PRINCIPALES-->
+    <section id="botones-principales" >
+        <a href="/mercado" class="btn-modulo azul">
+            <i class="fa-solid fa-shop"></i>tiendas locales
+        </a>
+        
+        <a href="/comprar" class="btn-modulo naranja">
+            <i class="fa-solid fa-basket-shopping"></i>Comprar
+        </a>
+        <a href="/carrito" class="btn-modulo rojo">
+            <i class="fa-solid fa-cart-shopping"></i>Carrito
+        </a>
+    </section>
+</div>
+{% endblock%}

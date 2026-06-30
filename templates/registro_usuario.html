@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="max-width:620px;margin:40px auto;padding:30px;background:rgba(20,20,40,.92);border-radius:18px;color:white;">
+  <h1 style="text-align:center;">Registro de usuario</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="mensaje {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <form action="{{ url_for('registro_usuario') }}" method="POST" class="formulario">
+    <div class="grupo-input">
+      <label for="nombre_user">Nombre</label>
+      <input id="nombre_user" type="text" name="nombre_user" required maxlength="100">
+    </div>
+    <div class="grupo-input">
+      <label for="numero_telefono">Teléfono</label>
+      <input id="numero_telefono" type="tel" name="numero_telefono" maxlength="20">
+    </div>
+    <div class="grupo-input">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" name="correo" required maxlength="255">
+    </div>
+    <div class="grupo-input">
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" type="password" name="contrasena" required minlength="6">
+    </div>
+    <button type="submit" class="btn-registro">Registrar usuario</button>
+  </form>
+</section>
+{% endblock %}

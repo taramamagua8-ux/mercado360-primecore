@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block content %}
+<!--titulo principal-->
+<h1 class="cyber-title">
+    🙌ACERCA DE NOSOTROS🙌
+</h1>
+
+<!--estilo del titulo-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>
+
+<!--iconos decorativos-->
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+<!--contenido de la pagina principal-->
+<div class="cyber-box">
+    <div class="cyber-content">
+        <h2>PRIME CORE</h2>
+        <p>
+            Somos un equipo de seis estudiantes de cuarto semestre de la carrera de Programación del CECyTEM Plantel Chimalhuacán del grupo 405, unidos por el objetivo de desarrollar soluciones tecnológicas que puedan generar un impacto positivo en nuestra comunidad.<br>
+    Mercado 360 nació como parte de nuestro proyecto laboral, pero con el paso del tiempo se convirtió en una oportunidad para aplicar nuestros conocimientos a una necesidad real. Durante el desarrollo del proyecto realizamos diversas visitas al Mercado Melchor Ocampo de Chimalhuacán, donde tuvimos la oportunidad de entrevistar a comerciantes, recopilar información, conocer sus necesidades y comprender los desafíos que enfrentan en una sociedad cada vez más digitalizada. <br>
+    Nuestro equipo está conformado por Edgar Daniel Higuerón Trejo y Alexander Francisco Licona, encargados del desarrollo y programación de la aplicación; José Manuel Flores González y Aline Arizbeth Cerecero García, responsables del diseño visual, interfaces e identidad del proyecto; y Jael Abigail González Rojas junto con Jeshua Emiliano Arizmendi Valverde, quienes desempeñan el papel de testers, evaluando constantemente el funcionamiento de la aplicación para proponer mejoras y optimizar la experiencia de los usuarios. <br>
+    Cada integrante ha aportado conocimientos, ideas y esfuerzo para construir una herramienta funcional, accesible y útil tanto para comerciantes como para consumidores. Más allá del desarrollo de una aplicación, buscamos demostrar que la tecnología puede utilizarse con responsabilidad social, generando oportunidades para quienes más lo necesitan y contribuyendo al fortalecimiento del comercio local. <br>
+    Creemos que incluso una pequeña innovación puede convertirse en el inicio de un cambio más grande. Por ello, Mercado 360 representa para nosotros no solo un proyecto académico, sino también una muestra del impacto que los programadores pueden tener cuando ponen sus conocimientos al servicio de la comunidad. <br>
+<div>
+    <!--imagen y video-->
+	<div class="equipo-container">
+    <img src="{{ url_for('static', filename='multimedia/imagenes/logoequipoconnombre.jpg') }}"
+         alt="Foto del equipo"
+         class="logo-equipo">
+
+    <video controls class="video-equipo">
+        <source src="{{ url_for('static', filename='multimedia/videos/presentacionprimecore.mp4') }}"
+                type="video/mp4">
+        Tu navegador no soporta el elemento de video.
+    </video>
+</div>
+    
+<!--caja de texto con estilo-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+.cyber-box{
+    position: relative;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 3px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.cyber-box::before{
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    animation: rotateBorder 4s linear infinite;
+}
+
+.cyber-content{
+    position: relative;
+    background: #0f172a;
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+    font-family: 'Poppins', sans-serif;
+    z-index: 1;
+}
+
+.cyber-content h2{
+    margin-top: 0;
+    font-size: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0,255,255,.8);
+}
+
+.cyber-content p{
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.cyber-content:hover{
+    box-shadow:
+        0 0 20px rgba(0,255,255,.4),
+        0 0 40px rgba(79,70,229,.3);
+}
+
+@keyframes rotateBorder{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="titulo_principal">
+    <h1 class="texto-gradual">AÑADIR NUEVO PRODUCTO</h1>
+</div>
+
+<div class="contenedor-registro">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mensaje {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('agregar_producto') }}" method="POST" enctype="multipart/form-data">
+        <div class="grupo-input">
+            <label for="local_id">Selecciona el Local:</label>
+            <select id="local_id" name="local_id" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem;">
+                <option value="">-- Elige un local --</option>
+                {% for local in locales %}
+                    <option value="{{ local.local_id }}">{{ local.nombre_local }} (Local #{{ local.numero_local }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="grupo-input">
+            <label for="nombre_producto">Nombre del Producto / Artículo:</label>
+            <input type="text" id="nombre_producto" name="nombre_producto" required maxlength="100" placeholder="Ej. Kilo de Manzana Platano">
+        </div>
+
+        <div class="grupo-input">
+            <label for="precio">Precio Público ($ MXN):</label>
+            <input type="number" id="precio" name="precio" step="0.01" min="0.1" required placeholder="Ej. 45.50">
+        </div>
+
+        <div class="grupo-input">
+            <label for="imagen">Fotografía del Producto:</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn-registro" style="background-color: #1FAE18; color: #000;">
+            <i class="fa-solid fa-boxes-packing"></i> Publicar Producto
+        </button>
+    </form>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{{ url_for('vista_comprar') }}" style="color: #4a90e2; text-decoration: none;"><i class="fa-solid fa-basket-shopping"></i> Ir a la tienda</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="cyber-title">
+    ¿como quieres registrarte?
+</h1>
+
+<div class="iconos">
+	<span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+    <span>🛒</span>
+	<span>🍎</span>
+	<span>🥕</span>
+	<span>🍞</span>
+	<span>🥛</span>
+</div>
+<div class="cyber-box">
+	<div class="cyber-content">
+		<h2>¡Elige tu camino en PRIME CORE!</h2>
+		<p>¿Eres un apasionado consumidor que busca la comodidad de comprar en línea? ¡Regístrate como usuario y descubre una experiencia de compra sin igual! ¿O eres un comerciante local que desea expandir su alcance y llegar a más clientes? ¡Regístrate como comerciante y lleva tu negocio al siguiente nivel con nuestra plataforma fácil de usar! En PRIME CORE, te ofrecemos la oportunidad de ser parte de una comunidad vibrante, ya sea como comprador o vendedor. ¡Únete hoy mismo y comienza tu viaje con nosotros!</p>
+	
+
+<section id="botones-principales"  >
+        <a href="/registro_usuario" class="btn-modulo azul" style="font-size: 2rem; padding: 10px 60px; ">
+            <i class="fa-solid fa-user"></i>registrarse como usuario
+        </a>
+        <a href="/registro_comerciante" class="btn-modulo naranja" style="font-size: 2rem; padding: 10px 60px; ">
+            <i class="fa-solid fa-basket-shopping"></i>registrarse como comerciante
+        </a>
+        <img src="{{ url_for('static', filename='multimedia/imagenes/imagen_usuario.jpg') }}" alt="Imagen de registro usuario" style="position: center; top: 10%; left: 20%; width: 45%; height: 400px; z-index: 999; border-radius: 5px; ">
+        <img src="{{ url_for('static', filename='multimedia/imagenes/imagencomerciante.jpg') }}" alt="Imagen de registro comerciante" style="position: center; top: 25%; right: 20%; width: 45%; height: 400px; z-index: 999; border-radius: 5px; ">
+		</div>
+</section>
+<style>
+	#botones-principales{
+		display: left;
+		justify-content: right;
+		gap: 10%;
+		margin-top: 10%;
+	}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+.cyber-title{
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #4f46e5;
+    position: relative;
+}
+
+.cyber-title::after{
+    content: "";
+    display: block;
+    width: 180px;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: glowLine 3s linear infinite;
+}
+
+@keyframes glowLine{
+    from{
+        background-position: 0% center;
+    }
+    to{
+        background-position: 200% center;
+    }
+}
+</style>        
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+.cyber-box{
+    position: relative;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 3px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.cyber-box::before{
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(
+        transparent,
+        #00ffff,
+        #4f46e5,
+        #00ffff,
+        transparent
+    );
+    animation: rotateBorder 4s linear infinite;
+}
+
+.cyber-content{
+    position: relative;
+    background: #0f172a;
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+    font-family: 'Poppins', sans-serif;
+    z-index: 1;
+}
+
+.cyber-content h2{
+    margin-top: 0;
+    font-size: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0,255,255,.8);
+}
+
+.cyber-content p{
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.cyber-content:hover{
+    box-shadow:
+        0 0 20px rgba(0,255,255,.4),
+        0 0 40px rgba(79,70,229,.3);
+}
+
+@keyframes rotateBorder{
+    100%{
+        transform: rotate(360deg);
+    }
+}
+</style>
+{% endblock %}

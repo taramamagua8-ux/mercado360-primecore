@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="titulo_principal">
+    <h1 class="texto-gradual">REGISTRAR MI NEGOCIO</h1>
+</div>
+
+<div class="contenedor-registro">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mensaje {{ category }}">{{ message }}</div>\r
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('agregar_local') }}" method="POST" enctype="multipart/form-data">
+        <div class="grupo-input">
+            <label for="nombre_local">Nombre del Local o Puesto:</label>
+            <input type="text" id="nombre_local" name="nombre_local" required maxlength="100" placeholder="Ej. El Triunfo">
+        </div>
+
+        <div class="grupo-input">
+            <label for="descripcion">Descripción del Negocio / Qué vendes:</label>
+            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Ej. Venta de frutas y verduras frescas todos los días..." style="width: 100%; padding: 10px; border-radius: 8px; box-sizing: border-box;"></textarea>
+        </div>
+
+        <div class="grupo-input" style="color: black;">
+            <label>Icono del local</label>
+                <select name="giro_comercial" required>
+                    <option value="tienda">🏪 Abarrotes</option>
+                    <option value="polleria">🍗 Pollería</option>
+                    <option value="fruteria">🍎 Frutas</option>
+                    <option value="verduleria">🥕 Verduras</option>
+                    <option value="panaderia">🍞 Panadería</option>
+                    <option value="cocteleria">🍹 Bebidas</option>
+                    <option value="postres">🧁 Postres</option>
+                    <option value="ensaladas">🥗 Ensaladas</option>
+                    <option value="comida_corrida">🥞 Comida corrida</option>
+                    <option value="materias_primas">🧉 Materias primas</option>
+                    <option value="otro">✨ Otro</option>
+            </select>
+        </div>
+
+        <div class="grupo-doble">
+            <div class="grupo-input">
+                <label>Número de Local</label>
+                <input type="text" name="numero_local" required maxlength="20">
+        </div>
+        
+        <div class="grupo-input">
+            <label for="imagen">Logotipo o Foto del Local:</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn-registro">Guardar mi Local</button>
+    </form>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{{ url_for('vista_mercado') }}" style="color: #D81B60; text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Volver al Mercado</a>
+    </div>
+</div>
+{% endblock %}

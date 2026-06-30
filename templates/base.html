@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mercado360 - Plataforma de compra y venta">
+    <title>Mercado360</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- cargamos cdn para elementos css como iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header-responsive">
+        <button id="toggle-sidebar" class="toggle-sidebar-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+        <img src="{{ url_for('static', filename='multimedia/imagenes/logoequipoconnombre.jpg')}}" alt="Logo" class="logo-header"> 
+    </div>
+
+    <div class="container-flex">
+        <nav id="sidebar" class="sidebar">
+           <img src="{{ url_for('static', filename='multimedia/imagenes/logoequipo.jpg')}}" alt="Logo del equipo" class="logo-sidebar"> 
+            <ul class="sidebar-menu">
+                <li><a href="/" class="sidebar-link"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+                <li><a href="/soporte" class="sidebar-link"><i class="fa-solid fa-question"></i> <span>Soporte</span></a></li>
+                <li><a href="/acerca" class="sidebar-link"><i class="fa-solid fa-info"></i> <span>Acerca</span></a></li>
+                <li><a href="/registro" class="sidebar-link"><i class="fa-solid fa-list-check"></i> <span>Registro</span></a></li>
+                <li><a href="/inicio_sesion" class="sidebar-link"><i class="fa-solid fa-sign-in"></i> <span>Inicio de sesión</span></a></li>
+                <li><a href="/logout" class="sidebar-link"><i class="fa-solid fa-sign-out"></i> <span>Cerrar sesión</span></a></li>
+                <audio controls loop class="audio-fondo" style="width: 100%; margin-top: 20px; border-radius: 5px;">
+                    <source src="{{ url_for('static', filename='multimedia/audio/musicadefondo.ogg') }}" type="audio/ogg">
+                        Tu navegador no soporta el elemento de audio.
+                </audio>
+            </ul>
+
+            {% if 'nombre' in session %}
+            <div class="user-info">
+                <span class="user-label">Conectado como:</span>
+                <div class="user-name">
+                    <i class="fa-solid fa-user"></i>{{ session['nombre'] }}
+                </div>
+            </div>
+            {% endif %}
+        </nav>
+        
+        <main id="main-content" class="main-content mercado-fondo">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+   
+
+    <script src="{{ url_for('static', filename='scripts/main.js') }}"></script>
+</body>
+</html>
